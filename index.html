@@ -37,7 +37,13 @@
   .logo span{color:var(--acc)}
   .navlinks{display:flex;gap:22px;font-size:14px;color:var(--soft)}
   .navlinks a:hover{color:var(--ink)}
-  @media(max-width:600px){.navlinks{gap:14px;font-size:13px}}
+  @media(max-width:640px){
+    nav .wrap{height:auto;flex-direction:column;align-items:stretch;gap:0;padding-top:12px;padding-bottom:12px}
+    .logo{text-align:center;font-size:17px}
+    .navlinks{justify-content:space-between;gap:8px;font-size:12.5px;margin-top:10px;
+      border-top:1px solid var(--line);padding-top:10px}
+    .navlinks a{white-space:nowrap;padding:2px 4px}
+  }
 
   /* HERO */
   header{padding:88px 0 56px}
