@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Miguel Mialdea · Construyo productos digitales</title>
+<meta name="description" content="Miguel Ángel Mialdea. Ingeniero de software y creador de productos: automatización, IA y apps. Construyendo en público desde Valencia." />
+<meta property="og:title" content="Miguel Mialdea · Construyo productos digitales" />
+<meta property="og:description" content="Ingeniero de software y creador de productos: automatización, IA y apps. Desde Valencia." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#faf7f2" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#faf7f2; --ink:#1c1917; --soft:#57534e; --faint:#a8a29e;
+    --line:#e7e0d8; --card:#ffffff;
+    --acc:#c2410c;            /* naranja tostado */
+    --acc-soft:#fff1e8;
+    --green:#166534; --green-soft:#ecfdf3;
+    --amber:#92400e; --amber-soft:#fef3c7;
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--acc-soft)}
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:40;background:rgba(250,247,242,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:-.3px}
+  .logo span{color:var(--acc)}
+  .navlinks{display:flex;gap:24px;font-size:14px;color:var(--soft)}
+  .navlinks a:hover{color:var(--ink)}
+  @media(max-width:600px){.navlinks{gap:16px;font-size:13px}}
+
+  /* HERO */
+  header{padding:96px 0 72px}
+  .hello{font-size:15px;color:var(--soft);margin-bottom:18px}
+  .hello b{color:var(--ink);font-weight:600}
+  h1{font-family:var(--serif);font-size:clamp(40px,7vw,68px);line-height:1.04;font-weight:600;letter-spacing:-1.5px}
+  h1 em{font-style:italic;color:var(--acc)}
+  .sub{margin-top:24px;font-size:clamp(16px,2.2vw,19px);color:var(--soft);max-width:600px}
+  .sub b{color:var(--ink);font-weight:600}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+  .btn{font-size:14.5px;font-weight:500;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink);transition:.2s}
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn.solid:hover{background:var(--acc);border-color:var(--acc)}
+  .btn.line:hover{border-color:var(--acc);color:var(--acc)}
+
+  /* SECTIONS */
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:36px;gap:16px;flex-wrap:wrap}
+  h2{font-family:var(--serif);font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.8px}
+  .sec-note{font-size:13.5px;color:var(--faint)}
+
+  /* PROJECTS */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;
+    display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s,border-color .2s}
+  .pcard:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(28,25,23,.08);border-color:#d6cec3}
+  .pcard.featured{grid-column:1/-1;flex-direction:row;gap:30px;align-items:flex-start}
+  @media(max-width:700px){.pcard.featured{flex-direction:column}}
+  .pcard .emoji{font-size:30px;line-height:1}
+  .pcard h3{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.3px}
+  .pcard p{font-size:14.5px;color:var(--soft)}
+  .pcard .meta{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
+  .chip{font-size:11.5px;font-weight:600;letter-spacing:.6px;border-radius:999px;padding:4px 11px;text-transform:uppercase}
+  .chip.live{background:var(--green-soft);color:var(--green)}
+  .chip.wip{background:var(--amber-soft);color:var(--amber)}
+  .chip.soon{background:#f1f0ee;color:var(--soft)}
+  .chip.cat{background:var(--acc-soft);color:var(--acc)}
+  .featured .fbody{flex:1}
+  .featured .fside{flex:1;background:#faf7f2;border:1px dashed var(--line);border-radius:12px;padding:20px;font-size:13.5px;color:var(--soft)}
+  .featured .fside b{color:var(--ink)}
+  .featured .fside ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:8px}
+  .featured .fside li::before{content:"→ ";color:var(--acc)}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
+  @media(max-width:700px){.about-grid{grid-template-columns:1fr}}
+  .about p{color:var(--soft);font-size:16px;margin-bottom:16px}
+  .about b{color:var(--ink);font-weight:600}
+  .facts{display:flex;flex-direction:column;gap:14px}
+  .fact{border-left:3px solid var(--acc);padding-left:16px}
+  .fact b{display:block;font-family:var(--serif);font-size:18px;font-weight:600}
+  .fact span{font-size:13.5px;color:var(--soft)}
+
+  /* PRINCIPLES */
+  .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .pr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .pr .n{font-family:var(--serif);font-size:15px;color:var(--acc);font-weight:700}
+  .pr h4{font-family:var(--serif);font-size:18px;font-weight:600;margin:6px 0 6px}
+  .pr p{font-size:13.5px;color:var(--soft)}
+
+  /* CONTACT */
+  .contact{text-align:center;padding:88px 0}
+  .contact h2{margin-bottom:14px}
+  .contact p{color:var(--soft);max-width:480px;margin:0 auto 30px;font-size:16px}
+  footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--faint)}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a{color:var(--soft)}
+  footer a:hover{color:var(--acc)}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">miguel<span>mialdea</span>.com</a>
+    <div class="navlinks">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+      <a href="https://miguelmialdeadev.github.io/miguelmialdea-dev/" target="_blank" rel="noopener">CV dev ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <p class="hello">Hola, soy <b>Miguel Ángel Mialdea</b> · Valencia</p>
+    <h1>Construyo <em>productos digitales</em> que trabajan por sí solos.</h1>
+    <p class="sub">Ingeniero de software de día, creador de productos el resto del tiempo. Me obsesiona una idea: <b>automatizar lo repetitivo</b> para que las personas y los negocios pequeños jueguen con las herramientas de los grandes.</p>
+    <div class="cta">
+      <a class="btn solid" href="#proyectos">Ver proyectos</a>
+      <a class="btn line" href="mailto:miguelmialdeamonzo@gmail.com">Hablemos</a>
+    </div>
+  </div>
+</header>
+
+<section id="proyectos">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <h2>Proyectos</h2>
+      <span class="sec-note">Construyendo en público. Estados reales, sin humo.</span>
+    </div>
+    <div class="grid">
+
+      <div class="pcard featured">
+        <div class="fbody">
+          <div class="emoji">🤖</div>
+          <h3>Jarvis</h3>
+          <p style="margin-top:8px">Mi asistente personal, construido desde cero: gestiona mis tareas, proyectos, calendario y rutinas, me prepara resúmenes diarios y responde por voz. Corre en mi propio servidor y lo uso todos los días. Es también mi laboratorio: todo lo que aprendo aquí acaba en el resto de proyectos.</p>
+          <div class="meta">
+            <span class="chip live">En uso diario</span>
+            <span class="chip cat">Automatización</span>
+            <span class="chip cat">Asistente</span>
+          </div>
+        </div>
+        <div class="fside">
+          <b>Qué hace hoy</b>
+          <ul>
+            <li>Agenda, tareas y proyectos por chat y voz</li>
+            <li>Briefing diario: clima, noticias, prioridades</li>
+            <li>Vigía de oportunidades que trabaja mientras duermo</li>
+            <li>Panel web en tiempo real, también desde el móvil</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="emoji">🧾</div>
+        <h3>Talona</h3>
+        <p>Software de facturación para autónomos y pequeños negocios en España. Con una diferencia que importa: puedes pagarlo una vez y que sea tuyo, con tus datos en tu servidor si quieres.</p>
+        <div class="meta">
+          <span class="chip wip">En desarrollo</span>
+          <span class="chip cat">SaaS</span>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="emoji">🎧</div>
+        <h3>Iter</h3>
+        <p>Audioguías geolocalizadas para descubrir ciudades caminando: llegas a un punto de interés y la historia empieza a sonar sola. Turismo a tu ritmo, sin grupos ni horarios.</p>
+        <div class="meta">
+          <span class="chip wip">En desarrollo</span>
+          <span class="chip cat">App móvil</span>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="emoji">🕯️</div>
+        <h3>Llumeta</h3>
+        <p>Marca de velas con una pequeña sorpresa en su interior. Un experimento de producto físico: de la idea a la marca, la web y el lanzamiento.</p>
+        <div class="meta">
+          <span class="chip soon">Próximamente</span>
+          <span class="chip cat">E-commerce</span>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="emoji">🌐</div>
+        <h3>Mialdea Studio</h3>
+        <p>Estudio de webs para negocios locales: peluquerías, clínicas, restaurantes. Webs rápidas, cuidadas y publicadas en días, pensadas para traer clientes, no para ganar premios.</p>
+        <div class="meta">
+          <span class="chip live">Activo</span>
+          <span class="chip cat">Servicios</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi">
+  <div class="wrap reveal">
+    <div class="sec-head"><h2>Sobre mí</h2></div>
+    <div class="about-grid">
+      <div class="about">
+        <p>Soy <b>ingeniero de software senior</b> especializado en apps nativas para banca y pagos. Ese es mi oficio, y me encanta. Pero hace tiempo entendí una cosa: el código que más me compensa no es el que escribo por encargo, sino el que <b>construye cosas mías</b>.</p>
+        <p>Así que dedico mis mañanas, noches y huecos a crear productos: un asistente que me organiza la vida, herramientas para autónomos, apps para viajar mejor, una marca de velas. Algunos saldrán bien, otros no, y <b>los dos casos se aprenden en público</b>.</p>
+        <p>Vivo en Valencia con mi familia. Si algo de lo que construyo te sirve, o quieres construir algo parecido, escríbeme.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Automatización e IA</b><span>mi especialidad: sistemas que trabajan solos</span></div>
+        <div class="fact"><b>~5 años</b><span>ingeniería de software profesional</span></div>
+        <div class="fact"><b>Fintech</b><span>banca y pagos, donde fallar no es opción</span></div>
+        <div class="fact"><b>Valencia</b><span>construyendo desde casa, sin oficina ni horario de más</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como-trabajo">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <h2>Cómo trabajo</h2>
+      <span class="sec-note">Tres reglas que me ahorran meses.</span>
+    </div>
+    <div class="principles">
+      <div class="pr">
+        <div class="n">01</div>
+        <h4>Pequeño y vivo antes que grande y perfecto</h4>
+        <p>Prefiero lanzar una versión sencilla que funcione hoy a una completa que llegue tarde. Lo publicado se mejora; lo guardado en un cajón, no.</p>
+      </div>
+      <div class="pr">
+        <div class="n">02</div>
+        <h4>Automatizar lo que se repite</h4>
+        <p>Si algo se hace dos veces igual, se puede convertir en sistema. El tiempo que libera es el que uso para construir lo siguiente.</p>
+      </div>
+      <div class="pr">
+        <div class="n">03</div>
+        <h4>Vender antes de construir del todo</h4>
+        <p>Un producto sin nadie esperándolo es un hobby. Valido con personas reales antes de invertir meses en nada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap reveal">
+    <h2>¿Construimos algo?</h2>
+    <p>Para colaboraciones, ideas o simplemente hablar de productos y automatización, mi puerta está abierta.</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn solid" href="mailto:miguelmialdeamonzo@gmail.com">miguelmialdeamonzo@gmail.com</a>
+      <a class="btn line" href="https://www.linkedin.com/in/miguel-mialdea-dev" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Miguel Ángel Mialdea</span>
+    <span><a href="https://miguelmialdeadev.github.io/miguelmialdea-dev/" target="_blank" rel="noopener">Perfil de desarrollador</a> · <a href="https://github.com/MiguelMialdeaDev" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
