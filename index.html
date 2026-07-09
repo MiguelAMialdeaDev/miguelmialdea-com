@@ -3,25 +3,26 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Miguel Mialdea · Construyo productos digitales</title>
-<meta name="description" content="Miguel Ángel Mialdea. Ingeniero de software y creador de productos: automatización, IA y apps. Construyendo en público desde Valencia." />
-<meta property="og:title" content="Miguel Mialdea · Construyo productos digitales" />
-<meta property="og:description" content="Ingeniero de software y creador de productos: automatización, IA y apps. Desde Valencia." />
+<title>Miguel Mialdea · Construyendo en público</title>
+<meta name="description" content="Construyo productos digitales en público: proyectos, ingresos reales y aprendizajes, en abierto. El marcador de la aventura, actualizado." />
+<meta property="og:title" content="Miguel Mialdea · Construyendo en público" />
+<meta property="og:description" content="Proyectos, ingresos reales y aprendizajes, en abierto." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#faf7f2" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#faf7f2; --ink:#1c1917; --soft:#57534e; --faint:#a8a29e;
     --line:#e7e0d8; --card:#ffffff;
-    --acc:#c2410c;            /* naranja tostado */
-    --acc-soft:#fff1e8;
+    --acc:#c2410c; --acc-soft:#fff1e8;
     --green:#166534; --green-soft:#ecfdf3;
     --amber:#92400e; --amber-soft:#fef3c7;
+    --gray-soft:#f1f0ee;
     --serif:"Fraunces",Georgia,serif;
     --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -30,81 +31,91 @@
   ::selection{background:var(--acc-soft)}
   .wrap{max-width:920px;margin:0 auto;padding:0 28px}
 
-  /* NAV */
   nav{position:sticky;top:0;z-index:40;background:rgba(250,247,242,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
   .logo{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:-.3px}
   .logo span{color:var(--acc)}
-  .navlinks{display:flex;gap:24px;font-size:14px;color:var(--soft)}
+  .navlinks{display:flex;gap:22px;font-size:14px;color:var(--soft)}
   .navlinks a:hover{color:var(--ink)}
-  @media(max-width:600px){.navlinks{gap:16px;font-size:13px}}
+  @media(max-width:600px){.navlinks{gap:14px;font-size:13px}}
 
   /* HERO */
-  header{padding:96px 0 72px}
+  header{padding:88px 0 56px}
   .hello{font-size:15px;color:var(--soft);margin-bottom:18px}
   .hello b{color:var(--ink);font-weight:600}
-  h1{font-family:var(--serif);font-size:clamp(40px,7vw,68px);line-height:1.04;font-weight:600;letter-spacing:-1.5px}
+  h1{font-family:var(--serif);font-size:clamp(38px,6.6vw,64px);line-height:1.05;font-weight:600;letter-spacing:-1.5px}
   h1 em{font-style:italic;color:var(--acc)}
-  .sub{margin-top:24px;font-size:clamp(16px,2.2vw,19px);color:var(--soft);max-width:600px}
+  .sub{margin-top:22px;font-size:clamp(16px,2.2vw,19px);color:var(--soft);max-width:640px}
   .sub b{color:var(--ink);font-weight:600}
-  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
-  .btn{font-size:14.5px;font-weight:500;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink);transition:.2s}
-  .btn.solid{background:var(--ink);color:var(--paper)}
-  .btn.solid:hover{background:var(--acc);border-color:var(--acc)}
-  .btn.line:hover{border-color:var(--acc);color:var(--acc)}
 
-  /* SECTIONS */
-  section{padding:72px 0;border-top:1px solid var(--line)}
-  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:36px;gap:16px;flex-wrap:wrap}
-  h2{font-family:var(--serif);font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.8px}
+  /* SCOREBOARD */
+  .board{margin-top:44px;background:var(--ink);color:#f5f0ea;border-radius:18px;padding:30px 34px;
+    display:flex;gap:44px;flex-wrap:wrap;align-items:flex-end;position:relative;overflow:hidden}
+  .board::after{content:"MARCADOR";position:absolute;top:16px;right:22px;font-family:var(--mono);
+    font-size:10px;letter-spacing:3px;color:rgba(245,240,234,.35)}
+  .stat .v{font-family:var(--serif);font-size:clamp(30px,4.6vw,44px);font-weight:700;letter-spacing:-1px;line-height:1}
+  .stat .v small{font-size:.5em;font-weight:500;color:rgba(245,240,234,.6)}
+  .stat .k{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:rgba(245,240,234,.55);margin-top:8px;text-transform:uppercase}
+  .stat .v .up{color:#6ee7b7}
+  .board-note{width:100%;font-family:var(--mono);font-size:11.5px;color:rgba(245,240,234,.45);border-top:1px solid rgba(245,240,234,.14);padding-top:14px}
+
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:32px;gap:16px;flex-wrap:wrap}
+  h2{font-family:var(--serif);font-size:clamp(26px,4vw,34px);font-weight:600;letter-spacing:-.8px}
   .sec-note{font-size:13.5px;color:var(--faint)}
 
-  /* PROJECTS */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
-  .pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;
-    display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s,border-color .2s}
-  .pcard:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(28,25,23,.08);border-color:#d6cec3}
-  .pcard.featured{grid-column:1/-1;flex-direction:row;gap:30px;align-items:flex-start}
-  @media(max-width:700px){.pcard.featured{flex-direction:column}}
-  .pcard .emoji{font-size:30px;line-height:1}
-  .pcard h3{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.3px}
-  .pcard p{font-size:14.5px;color:var(--soft)}
-  .pcard .meta{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
-  .chip{font-size:11.5px;font-weight:600;letter-spacing:.6px;border-radius:999px;padding:4px 11px;text-transform:uppercase}
+  /* PROJECT ROWS (dashboard style) */
+  .prow{display:grid;grid-template-columns:44px 1.25fr 1fr 150px;gap:18px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px;
+    transition:transform .18s,box-shadow .18s}
+  .prow:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(28,25,23,.07)}
+  .prow .emoji{font-size:26px}
+  .prow h3{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.3px}
+  .prow .what{font-size:13.5px;color:var(--soft);margin-top:2px}
+  .prow .statecol{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .chip{font-size:11px;font-weight:600;letter-spacing:.6px;border-radius:999px;padding:4px 11px;text-transform:uppercase;width:max-content}
   .chip.live{background:var(--green-soft);color:var(--green)}
   .chip.wip{background:var(--amber-soft);color:var(--amber)}
-  .chip.soon{background:#f1f0ee;color:var(--soft)}
-  .chip.cat{background:var(--acc-soft);color:var(--acc)}
-  .featured .fbody{flex:1}
-  .featured .fside{flex:1;background:#faf7f2;border:1px dashed var(--line);border-radius:12px;padding:20px;font-size:13.5px;color:var(--soft)}
-  .featured .fside b{color:var(--ink)}
-  .featured .fside ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:8px}
-  .featured .fside li::before{content:"→ ";color:var(--acc)}
+  .chip.soon{background:var(--gray-soft);color:var(--soft)}
+  .prow .next{font-size:12.5px;color:var(--faint)}
+  .money{text-align:right}
+  .money .amt{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:-.5px}
+  .money .amt.zero{color:var(--faint)}
+  .money .per{font-family:var(--mono);font-size:10.5px;letter-spacing:1px;color:var(--faint);text-transform:uppercase}
+  @media(max-width:700px){
+    .prow{grid-template-columns:36px 1fr auto;grid-template-areas:"e t m" "e s m"}
+    .prow .emoji{grid-area:e;font-size:22px}
+    .prow .tcol{grid-area:t}
+    .prow .statecol{grid-area:s;flex-direction:row;flex-wrap:wrap;align-items:center}
+    .prow .money{grid-area:m}
+    .prow .what{display:none}
+  }
 
-  /* ABOUT */
-  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
-  @media(max-width:700px){.about-grid{grid-template-columns:1fr}}
-  .about p{color:var(--soft);font-size:16px;margin-bottom:16px}
-  .about b{color:var(--ink);font-weight:600}
-  .facts{display:flex;flex-direction:column;gap:14px}
-  .fact{border-left:3px solid var(--acc);padding-left:16px}
-  .fact b{display:block;font-family:var(--serif);font-size:18px;font-weight:600}
-  .fact span{font-size:13.5px;color:var(--soft)}
+  /* DIARIO */
+  .log{position:relative;padding-left:26px}
+  .log::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .entry{position:relative;padding-bottom:30px}
+  .entry:last-child{padding-bottom:0}
+  .entry::before{content:"";position:absolute;left:-26px;top:7px;width:14px;height:14px;border-radius:50%;
+    background:var(--paper);border:3px solid var(--acc)}
+  .entry .date{font-family:var(--mono);font-size:11.5px;letter-spacing:1.5px;color:var(--faint);text-transform:uppercase}
+  .entry h4{font-family:var(--serif);font-size:18px;font-weight:600;margin:4px 0 4px;letter-spacing:-.3px}
+  .entry p{font-size:14.5px;color:var(--soft);max-width:600px}
 
-  /* PRINCIPLES */
-  .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-  .pr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .pr .n{font-family:var(--serif);font-size:15px;color:var(--acc);font-weight:700}
-  .pr h4{font-family:var(--serif);font-size:18px;font-weight:600;margin:6px 0 6px}
-  .pr p{font-size:13.5px;color:var(--soft)}
+  /* SEGUIR */
+  .follow{background:var(--acc-soft);border:1px solid #f3d5c0;border-radius:18px;padding:36px;text-align:center}
+  .follow h2{margin-bottom:10px}
+  .follow p{color:var(--soft);max-width:520px;margin:0 auto 24px;font-size:15.5px}
+  .socialbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .sbtn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:11px 20px;
+    border-radius:999px;background:var(--ink);color:var(--paper);transition:.2s}
+  .sbtn:hover{background:var(--acc)}
+  .sbtn.soon{background:transparent;border:1.5px dashed var(--faint);color:var(--soft);cursor:default}
+  .sbtn.soon small{font-weight:400;font-size:11px}
 
-  /* CONTACT */
-  .contact{text-align:center;padding:88px 0}
-  .contact h2{margin-bottom:14px}
-  .contact p{color:var(--soft);max-width:480px;margin:0 auto 30px;font-size:16px}
-  footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--faint)}
-  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  footer a{color:var(--soft)}
+  footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(--faint)}
+  footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  footer a{color:var(--soft);border-bottom:1px dotted var(--faint)}
   footer a:hover{color:var(--acc)}
 
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
@@ -119,21 +130,37 @@
     <a class="logo" href="#top">miguel<span>mialdea</span>.com</a>
     <div class="navlinks">
       <a href="#proyectos">Proyectos</a>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#contacto">Contacto</a>
-      <a href="https://miguelmialdeadev.github.io/miguelmialdea-dev/" target="_blank" rel="noopener">CV dev ↗</a>
+      <a href="#diario">Diario</a>
+      <a href="#seguir">Seguir</a>
+      <a href="https://miguelmialdeadev.github.io/miguelmialdea-dev/" target="_blank" rel="noopener">Perfil dev ↗</a>
     </div>
   </div>
 </nav>
 
 <header id="top">
   <div class="wrap">
-    <p class="hello">Hola, soy <b>Miguel Ángel Mialdea</b> · Valencia</p>
-    <h1>Construyo <em>productos digitales</em> que trabajan por sí solos.</h1>
-    <p class="sub">Ingeniero de software de día, creador de productos el resto del tiempo. Me obsesiona una idea: <b>automatizar lo repetitivo</b> para que las personas y los negocios pequeños jueguen con las herramientas de los grandes.</p>
-    <div class="cta">
-      <a class="btn solid" href="#proyectos">Ver proyectos</a>
-      <a class="btn line" href="mailto:miguelmialdeamonzo@gmail.com">Hablemos</a>
+    <p class="hello">Soy <b>Miguel Ángel Mialdea</b> · ingeniero de software · Valencia</p>
+    <h1>Construyo productos <em>en público</em>.<br>Este es el marcador.</h1>
+    <p class="sub">Trabajo de ingeniero por el día y construyo mis propios productos el resto del tiempo. Aquí publico <b>lo que hago, lo que genera y lo que aprendo</b>, con números reales. Incluidos los ceros.</p>
+
+    <div class="board">
+      <div class="stat">
+        <div class="v">150 €</div>
+        <div class="k">Generado total</div>
+      </div>
+      <div class="stat">
+        <div class="v">0 €<small>/mes</small></div>
+        <div class="k">Recurrente (MRR)</div>
+      </div>
+      <div class="stat">
+        <div class="v">5</div>
+        <div class="k">Proyectos vivos</div>
+      </div>
+      <div class="stat">
+        <div class="v up">día 1</div>
+        <div class="k">De la aventura pública</div>
+      </div>
+      <div class="board-note">Actualizado: julio 2026 · Los números son reales y se actualizan aquí. El objetivo de esta página es que dentro de un año dé vergüenza compararla con la de hoy.</div>
     </div>
   </div>
 </header>
@@ -142,142 +169,136 @@
   <div class="wrap reveal">
     <div class="sec-head">
       <h2>Proyectos</h2>
-      <span class="sec-note">Construyendo en público. Estados reales, sin humo.</span>
+      <span class="sec-note">Estados e ingresos reales, sin humo.</span>
     </div>
-    <div class="grid">
 
-      <div class="pcard featured">
-        <div class="fbody">
-          <div class="emoji">🤖</div>
-          <h3>Jarvis</h3>
-          <p style="margin-top:8px">Mi asistente personal, construido desde cero: gestiona mis tareas, proyectos, calendario y rutinas, me prepara resúmenes diarios y responde por voz. Corre en mi propio servidor y lo uso todos los días. Es también mi laboratorio: todo lo que aprendo aquí acaba en el resto de proyectos.</p>
-          <div class="meta">
-            <span class="chip live">En uso diario</span>
-            <span class="chip cat">Automatización</span>
-            <span class="chip cat">Asistente</span>
-          </div>
-        </div>
-        <div class="fside">
-          <b>Qué hace hoy</b>
-          <ul>
-            <li>Agenda, tareas y proyectos por chat y voz</li>
-            <li>Briefing diario: clima, noticias, prioridades</li>
-            <li>Vigía de oportunidades que trabaja mientras duermo</li>
-            <li>Panel web en tiempo real, también desde el móvil</li>
-          </ul>
-        </div>
+    <div class="prow">
+      <div class="emoji">🤖</div>
+      <div class="tcol">
+        <h3>Jarvis</h3>
+        <div class="what">Mi asistente personal: tareas, calendario, briefings, voz y vigías automáticos. Lo uso a diario y es el laboratorio de todo lo demás.</div>
       </div>
-
-      <div class="pcard">
-        <div class="emoji">🧾</div>
-        <h3>Talona</h3>
-        <p>Software de facturación para autónomos y pequeños negocios en España. Con una diferencia que importa: puedes pagarlo una vez y que sea tuyo, con tus datos en tu servidor si quieres.</p>
-        <div class="meta">
-          <span class="chip wip">En desarrollo</span>
-          <span class="chip cat">SaaS</span>
-        </div>
+      <div class="statecol">
+        <span class="chip live">En uso diario</span>
+        <span class="next">Siguiente: más autonomía</span>
       </div>
+      <div class="money"><div class="amt zero">—</div><div class="per">herramienta propia</div></div>
+    </div>
 
-      <div class="pcard">
-        <div class="emoji">🎧</div>
-        <h3>Iter</h3>
-        <p>Audioguías geolocalizadas para descubrir ciudades caminando: llegas a un punto de interés y la historia empieza a sonar sola. Turismo a tu ritmo, sin grupos ni horarios.</p>
-        <div class="meta">
-          <span class="chip wip">En desarrollo</span>
-          <span class="chip cat">App móvil</span>
-        </div>
-      </div>
-
-      <div class="pcard">
-        <div class="emoji">🕯️</div>
-        <h3>Llumeta</h3>
-        <p>Marca de velas con una pequeña sorpresa en su interior. Un experimento de producto físico: de la idea a la marca, la web y el lanzamiento.</p>
-        <div class="meta">
-          <span class="chip soon">Próximamente</span>
-          <span class="chip cat">E-commerce</span>
-        </div>
-      </div>
-
-      <div class="pcard">
-        <div class="emoji">🌐</div>
+    <div class="prow">
+      <div class="emoji">🌐</div>
+      <div class="tcol">
         <h3>Mialdea Studio</h3>
-        <p>Estudio de webs para negocios locales: peluquerías, clínicas, restaurantes. Webs rápidas, cuidadas y publicadas en días, pensadas para traer clientes, no para ganar premios.</p>
-        <div class="meta">
-          <span class="chip live">Activo</span>
-          <span class="chip cat">Servicios</span>
-        </div>
+        <div class="what">Webs para negocios locales de Valencia: rápidas, cuidadas y publicadas en días. El proyecto que ya factura.</div>
       </div>
-
+      <div class="statecol">
+        <span class="chip live">Activo</span>
+        <span class="next">Siguiente: primer cliente recurrente</span>
+      </div>
+      <div class="money"><div class="amt">150 €</div><div class="per">acumulado</div></div>
     </div>
+
+    <div class="prow">
+      <div class="emoji">🧾</div>
+      <div class="tcol">
+        <h3>Talona</h3>
+        <div class="what">Facturación para autónomos y pequeños negocios. Diferente: puedes pagarla una vez y que sea tuya, con tus datos en tu servidor.</div>
+      </div>
+      <div class="statecol">
+        <span class="chip wip">En desarrollo</span>
+        <span class="next">Siguiente: primeros 10 clientes</span>
+      </div>
+      <div class="money"><div class="amt zero">0 €</div><div class="per">/ mes</div></div>
+    </div>
+
+    <div class="prow">
+      <div class="emoji">🎧</div>
+      <div class="tcol">
+        <h3>Iter</h3>
+        <div class="what">Audioguías geolocalizadas: llegas a un punto de la ciudad y la historia empieza a sonar sola.</div>
+      </div>
+      <div class="statecol">
+        <span class="chip wip">En desarrollo</span>
+        <span class="next">Siguiente: contenido de la primera ciudad</span>
+      </div>
+      <div class="money"><div class="amt zero">0 €</div><div class="per">/ mes</div></div>
+    </div>
+
+    <div class="prow">
+      <div class="emoji">🕯️</div>
+      <div class="tcol">
+        <h3>Llumeta</h3>
+        <div class="what">Marca de velas con una pequeña sorpresa dentro. Mi experimento de producto físico: de la idea a la marca y el lanzamiento.</div>
+      </div>
+      <div class="statecol">
+        <span class="chip soon">Próximamente</span>
+        <span class="next">Siguiente: producto físico y validación</span>
+      </div>
+      <div class="money"><div class="amt zero">0 €</div><div class="per">pre-lanzamiento</div></div>
+    </div>
+
   </div>
 </section>
 
-<section id="sobre-mi">
-  <div class="wrap reveal">
-    <div class="sec-head"><h2>Sobre mí</h2></div>
-    <div class="about-grid">
-      <div class="about">
-        <p>Soy <b>ingeniero de software senior</b> especializado en apps nativas para banca y pagos. Ese es mi oficio, y me encanta. Pero hace tiempo entendí una cosa: el código que más me compensa no es el que escribo por encargo, sino el que <b>construye cosas mías</b>.</p>
-        <p>Así que dedico mis mañanas, noches y huecos a crear productos: un asistente que me organiza la vida, herramientas para autónomos, apps para viajar mejor, una marca de velas. Algunos saldrán bien, otros no, y <b>los dos casos se aprenden en público</b>.</p>
-        <p>Vivo en Valencia con mi familia. Si algo de lo que construyo te sirve, o quieres construir algo parecido, escríbeme.</p>
-      </div>
-      <div class="facts">
-        <div class="fact"><b>Automatización e IA</b><span>mi especialidad: sistemas que trabajan solos</span></div>
-        <div class="fact"><b>~5 años</b><span>ingeniería de software profesional</span></div>
-        <div class="fact"><b>Fintech</b><span>banca y pagos, donde fallar no es opción</span></div>
-        <div class="fact"><b>Valencia</b><span>construyendo desde casa, sin oficina ni horario de más</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="como-trabajo">
+<section id="diario">
   <div class="wrap reveal">
     <div class="sec-head">
-      <h2>Cómo trabajo</h2>
-      <span class="sec-note">Tres reglas que me ahorran meses.</span>
+      <h2>Diario</h2>
+      <span class="sec-note">Lo último que ha pasado, en orden.</span>
     </div>
-    <div class="principles">
-      <div class="pr">
-        <div class="n">01</div>
-        <h4>Pequeño y vivo antes que grande y perfecto</h4>
-        <p>Prefiero lanzar una versión sencilla que funcione hoy a una completa que llegue tarde. Lo publicado se mejora; lo guardado en un cajón, no.</p>
+    <div class="log">
+      <div class="entry">
+        <div class="date">Julio 2026</div>
+        <h4>Arranca la aventura pública</h4>
+        <p>Publico este panel y mi perfil de ingeniero. A partir de aquí, todo lo que construya se cuenta: los aciertos y los batacazos.</p>
       </div>
-      <div class="pr">
-        <div class="n">02</div>
-        <h4>Automatizar lo que se repite</h4>
-        <p>Si algo se hace dos veces igual, se puede convertir en sistema. El tiempo que libera es el que uso para construir lo siguiente.</p>
+      <div class="entry">
+        <div class="date">Julio 2026</div>
+        <h4>Jarvis estrena vigías automáticos</h4>
+        <p>Mi asistente ahora rastrea fuentes cada mañana, puntúa lo que encuentra con IA y me lo sirve ordenado en su panel. Trabaja mientras duermo, literalmente.</p>
       </div>
-      <div class="pr">
-        <div class="n">03</div>
-        <h4>Vender antes de construir del todo</h4>
-        <p>Un producto sin nadie esperándolo es un hobby. Valido con personas reales antes de invertir meses en nada.</p>
+      <div class="entry">
+        <div class="date">Junio 2026</div>
+        <h4>Mialdea Studio entrega sus primeras webs</h4>
+        <p>Negocios reales de Valencia con webs nuevas publicadas en días. Primeros euros del marcador y lecciones de las que duelen: cobrar por valor, no por horas.</p>
+      </div>
+      <div class="entry">
+        <div class="date">Mayo 2026</div>
+        <h4>Talona encuentra su posicionamiento</h4>
+        <p>En un mercado lleno de suscripciones, Talona irá al revés: la compras una vez y es tuya. Software con sentido de la propiedad.</p>
+      </div>
+      <div class="entry">
+        <div class="date">Primavera 2026</div>
+        <h4>Jarvis se convierte en mi centro de mando</h4>
+        <p>Lo que empezó como un experimento acaba gestionando mi día a día: agenda, listas, proyectos, briefings y voz. La prueba de que automatizar compensa.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="contact" id="contacto">
+<section id="seguir" style="border-top:none;padding-top:0">
   <div class="wrap reveal">
-    <h2>¿Construimos algo?</h2>
-    <p>Para colaboraciones, ideas o simplemente hablar de productos y automatización, mi puerta está abierta.</p>
-    <div class="cta" style="justify-content:center">
-      <a class="btn solid" href="mailto:miguelmialdeamonzo@gmail.com">miguelmialdeamonzo@gmail.com</a>
-      <a class="btn line" href="https://www.linkedin.com/in/miguel-mialdea-dev" target="_blank" rel="noopener">LinkedIn</a>
+    <div class="follow">
+      <h2>Sigue el viaje</h2>
+      <p>Estoy preparando los canales donde contaré cada paso en vídeo y corto. Mientras tanto, esta página es el feed: guárdala y vuelve.</p>
+      <div class="socialbtns">
+        <span class="sbtn soon">▶ YouTube · <small>muy pronto</small></span>
+        <span class="sbtn soon">◎ Instagram · <small>muy pronto</small></span>
+      </div>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> Miguel Ángel Mialdea</span>
-    <span><a href="https://miguelmialdeadev.github.io/miguelmialdea-dev/" target="_blank" rel="noopener">Perfil de desarrollador</a> · <a href="https://github.com/MiguelMialdeaDev" target="_blank" rel="noopener">GitHub</a></span>
+    <span>© <span id="yr"></span> Miguel Ángel Mialdea · Valencia</span>
+    <span>¿Colaboración o prensa? <a href="mailto:miguelmialdeamonzo@gmail.com">Escríbeme</a> · <a href="https://miguelmialdeadev.github.io/miguelmialdea-dev/" target="_blank" rel="noopener">Perfil de ingeniero</a></span>
   </div>
 </footer>
 
 <script>
   document.getElementById("yr").textContent = new Date().getFullYear();
-  const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
+  const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08});
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
 </body>
