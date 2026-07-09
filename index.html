@@ -83,6 +83,12 @@
   .chip.live{background:var(--green-soft);color:var(--green)}
   .chip.wip{background:var(--amber-soft);color:var(--amber)}
   .chip.soon{background:var(--gray-soft);color:var(--soft)}
+  .chip.count{background:var(--acc-soft);color:var(--acc);text-transform:none;letter-spacing:.2px}
+  .group-label{font-family:var(--mono);font-size:11.5px;letter-spacing:2.5px;color:var(--faint);
+    text-transform:uppercase;margin:28px 0 14px;display:flex;align-items:center;gap:12px}
+  .group-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .prow h3 a{border-bottom:1px dotted var(--faint)}
+  .prow h3 a:hover{color:var(--acc);border-color:var(--acc)}
   .prow .next{font-size:12.5px;color:var(--faint)}
   .money{text-align:right}
   .money .amt{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:-.5px}
@@ -159,8 +165,8 @@
         <div class="k">Recurrente (MRR)</div>
       </div>
       <div class="stat">
-        <div class="v">1<small> de 5</small></div>
-        <div class="k">Proyectos en marcha</div>
+        <div class="v">3</div>
+        <div class="k">Proyectos hechos</div>
       </div>
       <div class="stat">
         <div class="v up">día 1</div>
@@ -177,6 +183,8 @@
       <h2>Proyectos</h2>
       <span class="sec-note">Estados e ingresos reales, sin humo.</span>
     </div>
+
+    <div class="group-label">Hechos y funcionando</div>
 
     <div class="prow">
       <div class="emoji">🤖</div>
@@ -199,10 +207,26 @@
       </div>
       <div class="statecol">
         <span class="chip live">Activo</span>
+        <span class="chip count">✓ 5 proyectos entregados</span>
         <span class="next">Siguiente: primer cliente recurrente</span>
       </div>
       <div class="money"><div class="amt">150 €</div><div class="per">acumulado</div></div>
     </div>
+
+    <div class="prow">
+      <div class="emoji">🖥️</div>
+      <div class="tcol">
+        <h3><a href="https://miguelmialdeadev.github.io/miguelmialdea-dev/" target="_blank" rel="noopener">Portfolio de ingeniero</a></h3>
+        <div class="what">Mi carta de presentación profesional, diseñada y construida desde cero. Junto a este panel, la cara pública de todo lo demás.</div>
+      </div>
+      <div class="statecol">
+        <span class="chip live">Publicado</span>
+        <span class="next">Siguiente: más proyectos dentro</span>
+      </div>
+      <div class="money"><div class="amt zero">—</div><div class="per">escaparate</div></div>
+    </div>
+
+    <div class="group-label">En construcción</div>
 
     <div class="prow">
       <div class="emoji">🧾</div>
