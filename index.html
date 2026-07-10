@@ -75,6 +75,9 @@
     background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px;
     transition:transform .18s,box-shadow .18s}
   .prow:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(28,25,23,.07)}
+  .prow[data-href]{cursor:pointer}
+  .prow[data-href] h3::after{content:" →";color:var(--faint);font-size:15px;transition:color .2s}
+  .prow[data-href]:hover h3::after{color:var(--acc)}
   .prow .emoji{font-size:26px}
   .prow h3{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.3px}
   .prow .what{font-size:13.5px;color:var(--soft);margin-top:2px}
@@ -188,7 +191,7 @@
 
     <div class="group-label">Hechos y funcionando</div>
 
-    <div class="prow">
+    <div class="prow" data-href="proyectos/jarvis.html">
       <div class="emoji">🤖</div>
       <div class="tcol">
         <h3>Jarvis</h3>
@@ -201,7 +204,7 @@
       <div class="money"><div class="amt zero">—</div><div class="per">herramienta propia</div></div>
     </div>
 
-    <div class="prow">
+    <div class="prow" data-href="proyectos/mialdea-studio.html">
       <div class="emoji">🌐</div>
       <div class="tcol">
         <h3>Mialdea Studio</h3>
@@ -215,7 +218,7 @@
       <div class="money"><div class="amt">150 €</div><div class="per">acumulado</div></div>
     </div>
 
-    <div class="prow">
+    <div class="prow" data-href="proyectos/portfolio.html">
       <div class="emoji">🖥️</div>
       <div class="tcol">
         <h3><a href="https://miguelmialdeadev.github.io/miguelmialdea-dev/" target="_blank" rel="noopener">Portfolio de ingeniero</a></h3>
@@ -230,7 +233,7 @@
 
     <div class="group-label">En construcción</div>
 
-    <div class="prow">
+    <div class="prow" data-href="proyectos/talona.html">
       <div class="emoji">🧾</div>
       <div class="tcol">
         <h3>Talona</h3>
@@ -243,7 +246,7 @@
       <div class="money"><div class="amt zero">0 €</div><div class="per">/ mes</div></div>
     </div>
 
-    <div class="prow">
+    <div class="prow" data-href="proyectos/iter.html">
       <div class="emoji">🎧</div>
       <div class="tcol">
         <h3>Iter</h3>
@@ -256,7 +259,7 @@
       <div class="money"><div class="amt zero">0 €</div><div class="per">/ mes</div></div>
     </div>
 
-    <div class="prow">
+    <div class="prow" data-href="proyectos/llumeta.html">
       <div class="emoji">🕯️</div>
       <div class="tcol">
         <h3>Llumeta</h3>
@@ -332,6 +335,10 @@
   document.getElementById("yr").textContent = new Date().getFullYear();
   const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08});
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  // tarjetas de proyecto clicables (los enlaces internos siguen funcionando)
+  document.querySelectorAll(".prow[data-href]").forEach(el=>{
+    el.addEventListener("click",(e)=>{ if(e.target.closest("a")) return; location.href=el.dataset.href; });
+  });
 </script>
 </body>
 </html>
