@@ -95,11 +95,13 @@
   .money .amt.zero{color:var(--faint)}
   .money .per{font-family:var(--mono);font-size:10.5px;letter-spacing:1px;color:var(--faint);text-transform:uppercase}
   @media(max-width:700px){
-    .prow{grid-template-columns:36px 1fr auto;grid-template-areas:"e t m" "e s m"}
+    .prow{grid-template-columns:36px 1fr;grid-template-areas:"e t" "e s" "e m";gap:10px 14px}
     .prow .emoji{grid-area:e;font-size:22px}
     .prow .tcol{grid-area:t}
     .prow .statecol{grid-area:s;flex-direction:row;flex-wrap:wrap;align-items:center}
-    .prow .money{grid-area:m}
+    .prow .money{grid-area:m;text-align:left;display:flex;align-items:baseline;gap:8px;
+      border-top:1px dashed var(--line);padding-top:8px}
+    .money .amt{font-size:19px}
     .prow .what{display:none}
   }
 
